@@ -203,3 +203,11 @@ if (sortSelect && sortForm) {
         sortForm.requestSubmit();
     });
 }
+
+const inputNama = document.getElementById('nama');
+const selectKelas = document.getElementById('kelas');
+selectKelas.addEventListener('pointerdown', function () {
+    if (document.activeElement === inputNama) {
+        inputNama.blur();
+    }
+});

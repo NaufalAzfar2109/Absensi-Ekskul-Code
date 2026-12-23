@@ -34,7 +34,7 @@ $now = new DateTime('now');
             <header class="attendance-header">
                 <p class="chip">&lt;/&gt; Ekskul CODE</p>
 
-                <h1>ABSENSI EKSKUL CODE</h1>
+                <h1>ABSENSI EKSKUL CODE <br> TAHUN 2027</h1>
 
                 <p class="sub">
                     Silakan isi data diri dan pilih kategori pembelajaran hari ini.
