@@ -11,6 +11,8 @@ if (!is_string($kategori) || !in_array($kategori, KATEGORI, true)) $kategori = '
 $oldNama  = $flash['extra']['nama']  ?? '';
 $oldKelas = $flash['extra']['kelas'] ?? '';
 $now = new DateTime('now');
+
+$ikon = ['Web' => '🌐', 'Desktop' => '🖥️', 'Robotik' => '🤖'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -23,7 +25,7 @@ $now = new DateTime('now');
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>">
-    <link rel="shortcut icon" href="asset/CODENEMA.png" type="image/x-icon">
+    <link rel="shortcut icon" href="asset/CODENEMA.png" type="image/png">
 </head>
 
 <body class="public">
@@ -32,105 +34,60 @@ $now = new DateTime('now');
         <section class="card attendance-card">
 
             <header class="attendance-header">
-                <p class="chip">&lt;/&gt; Ekskul CODE</p>
-
-                <h1>ABSENSI EKSKUL CODE <br> TAHUN 2027</h1>
-
-                <p class="sub">
-                    Silakan isi data diri dan pilih kategori pembelajaran hari ini.
-                </p>
-
+                <img class="logo" src="asset/CODENEMA.png" alt="Logo CODENEMA" width="112" height="112">
+                <h1>Absensi Ekskul CODE <span>Tahun Ajaran 2026/2027</span></h1>
+                <p class="sub">Pastikan data diri sudah sesuai sebelum melakukan absensi.</p>
                 <p class="clock" id="clock"
                     data-server-ms="<?= $now->getTimestamp() * 1000 ?>">
                     <span id="clock-date"><?= h(tgl_indo($now)) ?></span>
-                    <span id="clock-time"><?= h($now->format('H:i:s')) ?></span>
-                    WIB
+                    <span style="gap: 6px;"><span id="clock-time"><?= h($now->format('H:i:s')) ?></span> WIB</span>
                 </p>
             </header>
 
-            <div class="attendance-divider"></div>
+            <div class="body">
+                <div class="tabs" role="tablist" aria-label="Kategori pembelajaran">
+                    <?php foreach ($ikon as $nama => $emoji): ?>
+                        <button type="button" role="tab"
+                            class="tab <?= $kategori === $nama ? 'active' : '' ?>"
+                            data-kategori="<?= h($nama) ?>"
+                            aria-selected="<?= $kategori === $nama ? 'true' : 'false' ?>">
+                            <span aria-hidden="true"><?= $emoji ?></span>
+                            <?= h($nama) ?>
+                        </button>
+                    <?php endforeach; ?>
+                </div>
 
-            <div class="tabs" role="tablist"
-                aria-label="Kategori pembelajaran">
+                <div id="notif"
+                    class="notif <?= $flash ? ($flash['type'] === 'success' ? 'success' : 'error') : 'hidden' ?>"
+                    role="status"
+                    aria-live="polite"><?= $flash ? h($flash['msg']) : '' ?></div>
 
-                <button type="button" role="tab"
-                    class="tab <?= $kategori === 'Web' ? 'active' : '' ?>"
-                    data-kategori="Web"
-                    aria-selected="<?= $kategori === 'Web' ? 'true' : 'false' ?>">
-                    🌐 Web
-                </button>
+                <form id="absen-form" method="post" action="absensi.php" novalidate>
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="kategori" id="kategori" value="<?= h($kategori) ?>">
 
-                <button type="button" role="tab"
-                    class="tab <?= $kategori === 'Desktop' ? 'active' : '' ?>"
-                    data-kategori="Desktop"
-                    aria-selected="<?= $kategori === 'Desktop' ? 'true' : 'false' ?>">
-                    🖥️ Desktop
-                </button>
-                
-                <button type="button" role="tab"
-                    class="tab <?= $kategori === 'Robotik' ? 'active' : '' ?>"
-                    data-kategori="Robotik"
-                    aria-selected="<?= $kategori === 'Robotik' ? 'true' : 'false' ?>">
-                    🤖 Robotik
-                </button>
+                    <label for="nama">Nama lengkap</label>
+                    <input type="text" id="nama" name="nama" maxlength="100"
+                        placeholder="Masukkan nama lengkap" autocomplete="off"
+                        value="<?= h($oldNama) ?>" required>
 
+                    <label for="kelas">Kelas</label>
+                    <select id="kelas" name="kelas" required>
+                        <option value="" disabled <?= empty($oldKelas) ? 'selected' : '' ?>>Pilih kelas</option>
+                        <?php foreach (['10 RPL 1', '10 RPL 2'] as $kelas): ?>
+                            <option value="<?= h($kelas) ?>" <?= $oldKelas === $kelas ? 'selected' : '' ?>><?= h($kelas) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+
+                    <p class="kategori-info">
+                        Kategori absensi: <strong id="kategori-label"><?= h($kategori) ?></strong>
+                    </p>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-absen">Absen sekarang</button>
+                </form>
             </div>
 
-            <div id="notif"
-                class="notif <?= $flash ? ($flash['type'] === 'success' ? 'success' : 'error') : 'hidden' ?>"
-                role="status"
-                aria-live="polite"><?= $flash ? h($flash['msg']) : '' ?></div>
-
-            <form id="absen-form" method="post"
-                action="absensi.php" novalidate>
-
-                <?= csrf_field() ?>
-
-                <input type="hidden" name="kategori" id="kategori"
-                    value="<?= h($kategori) ?>">
-
-                <label for="nama">Nama Lengkap</label>
-                <input type="text" id="nama" name="nama"
-                    maxlength="100"
-                    placeholder="Masukkan nama lengkap"
-                    autocomplete="off"
-                    value="<?= h($oldNama) ?>" required>
-
-                <label for="kelas">Kelas</label>
-                <select id="kelas" name="kelas" required>
-                    <option value="" disabled
-                        <?= empty($oldKelas) ? 'selected' : '' ?>>
-                        Pilih kelas
-                    </option>
-
-                    <option value="10 RPL 1"
-                        <?= $oldKelas === '10 RPL 1' ? 'selected' : '' ?>>
-                        10 RPL 1
-                    </option>
-
-                    <option value="10 RPL 2"
-                        <?= $oldKelas === '10 RPL 2' ? 'selected' : '' ?>>
-                        10 RPL 2
-                    </option>
-                </select>
-
-                <p class="kategori-info">
-                    Kategori absensi:
-                    <strong id="kategori-label"><?= h($kategori) ?></strong>
-                </p>
-
-                <button type="submit"
-                    class="btn btn-primary btn-block"
-                    id="btn-absen">
-                    ABSEN SEKARANG
-                </button>
-
-            </form>
-
-            <p class="attendance-footer">
-                &lt;/&gt; Community of Development Elite
-            </p>
-
+            <p class="attendance-footer">&lt;/&gt; Community of Development Elite</p>
         </section>
     </main>
 

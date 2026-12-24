@@ -68,245 +68,322 @@ h2 {
     font-size: 0.85rem;
 }
 
-/* ===== Redesain halaman absensi CODE ===== */
+/* ===== HALAMAN ABSENSI PUBLIK CODE ===== */
+
 body.public {
     min-height: 100vh;
+    min-height: 100dvh;
+    font-family: "Poppins", system-ui, sans-serif;
+    color: var(--text);
     background:
-        radial-gradient(ellipse at top, #e1edff 0%, transparent 55%), var(--bg);
+        radial-gradient(ellipse at top, #e1edff 0%, transparent 55%),
+        var(--bg);
 }
 
+/* Layout */
 body.public .shell {
     width: 100%;
-    max-width: 540px;
-    margin: 0 auto;
-    padding: 32px 16px;
+    max-width: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 16px;
+    display: grid;
+    place-items: center;
 }
 
-.attendance-card {
-    padding: 30px;
-    border: 1px solid #dbe6f5;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.97);
-    box-shadow: 0 16px 45px rgba(11, 42, 91, 0.1);
-}
-
-.attendance-header {
-    text-align: center;
-}
-
-.attendance-header .chip {
-    margin-bottom: 14px;
-}
-
-.attendance-header h1 {
-    margin: 0 0 12px;
-    font-size: 1.65rem;
-    line-height: 1.3;
-}
-
-.attendance-header .sub {
-    max-width: 360px;
-    margin: 0 auto 18px;
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.attendance-header .clock {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 0.88rem;
-}
-
-.attendance-header .clock span {
-    padding: 6px 10px;
-    border: 1px solid var(--blue-100);
-}
-
-.attendance-divider {
-    height: 1px;
-    margin: 26px 0 22px;
-    background: var(--line);
-}
-
-.attendance-card .tabs {
-    margin-bottom: 22px;
-}
-
-.attendance-card label {
-    margin-top: 18px;
-}
-
-.attendance-card input[type="text"] {
-    background: #fbfdff;
-    transition:
-        border-color 0.2s,
-        box-shadow 0.2s;
-}
-
-.attendance-card input[type="text"]:focus {
+/* Card absensi */
+body.public .attendance-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 0;
+    overflow: hidden;
     background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: 0 24px 48px -24px rgba(15, 33, 71, .25);
 }
 
-.attendance-card .kategori-info {
-    margin-top: 18px;
-}
-
-.attendance-card .btn-block {
-    margin-top: 16px;
-}
-
-.attendance-footer {
-    margin: 22px 0 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
+/* Header */
+body.public .attendance-header {
+    padding: 30px 36px 26px;
+    background: var(--navy);
+    color: #fff;
     text-align: center;
-    color: var(--muted);
-    font-size: 0.78rem;
 }
 
-@media (max-width: 600px) {
+body.public .attendance-header .logo {
+    display: block;
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+    padding: 10px;
+    margin: 0 auto 14px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+body.public .attendance-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+body.public .attendance-header h1 span {
+    display: block;
+    margin-top: 2px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #dbeafe;
+}
+
+body.public .attendance-header .sub {
+    max-width: 380px;
+    margin: 10px auto 16px;
+    color: #c3d0f2;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* Tanggal dan jam */
+body.public .attendance-header .clock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+body.public .attendance-header .clock > span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+}
+/* Header End */
+
+/* Konten */
+body.public .attendance-card .body {
+    padding: 24px;
+}
+
+/* Tab kategori */
+body.public .attendance-card .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+    margin-bottom: 20px;
+    background: #e8efff;
+    border: 0;
+    border-radius: 14px;
+}
+
+body.public .attendance-card .tab {
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 4px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font: 500 .85rem "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+body.public .attendance-card .tab:hover {
+    background: #dbeafe;
+}
+
+body.public .attendance-card .tab.active {
+    background: var(--navy);
+    color: #fff;
+    box-shadow: none;
+}
+
+/* Form */
+body.public .attendance-card label {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+body.public .attendance-card input[type="text"],
+body.public .attendance-card select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font: 400 1rem "Poppins", sans-serif;
+    box-shadow: none;
+}
+
+body.public .attendance-card input[type="text"]:focus,
+body.public .attendance-card select:focus {
+    border-color: var(--navy);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+/* Dropdown kelas */
+body.public .attendance-card #kelas {
+    padding-right: 40px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+}
+
+body.public .attendance-card .kategori-info {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+
+body.public .attendance-card .kategori-info strong {
+    color: var(--navy);
+}
+
+/* Tombol absen */
+body.public .attendance-card .btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--navy);
+    color: #fff;
+    font: 600 1rem "Poppins", sans-serif;
+    cursor: pointer;
+}
+
+body.public .attendance-card .btn:hover {
+    background: var(--navy-2);
+}
+
+body.public .attendance-card .btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* Notifikasi */
+body.public .attendance-card .notif {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    font-size: .9rem;
+}
+
+/* Footer */
+body.public .attendance-footer {
+    margin: 0;
+    padding: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    text-align: center;
+    font-size: .75rem;
+}
+
+/* Responsif */
+@media (max-width: 480px) {
     body.public .shell {
-        padding: 20px 14px;
+        padding: 16px 14px;
     }
 
-    .attendance-card {
-        padding: 22px 18px;
+    body.public .attendance-card {
         border-radius: 20px;
     }
 
-    .attendance-header h1 {
-        font-size: 1.4rem;
+    body.public .attendance-card .body {
+        padding: 20px 18px;
     }
 
-    .attendance-divider {
-        margin: 22px 0 18px;
+    body.public .attendance-header {
+        padding: 16px 18px 12px;
     }
 
-    .sorting-area {
-        align-items: flex-start;
-        gap: 8px;
+    body.public .attendance-header .logo {
+        width: 64px;
+        height: 64px;
     }
 
-    #sort-toggle {
-        min-height: 38px;
-        padding: 0 11px;
+    body.public .attendance-header h1 {
+        font-size: 1.15rem;
     }
 
-    .sort-active {
-        flex: 1 1 100%;
-        justify-content: space-between;
-        min-width: 0;
+    body.public .attendance-card .tab {
+        gap: 3px;
+        padding: 9px 2px;
+        font-size: .78rem;
     }
 
-    .sort-panel {
-        width: min(300px, calc(100vw - 32px));
-    }
-
-    .export-import {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .export-import .btn {
-        width: 100%;
-        box-sizing: border-box;
-        justify-content: center;
-    }
-
-    body {
-        font-size: 15px;
-    }
-
-    h1 {
-        font-size: 1.4rem;
-    }
-
-    .card {
-        padding: 18px;
-        border-radius: 16px;
-    }
-
-    .field,
-    .field.grow {
-        flex: 1 1 100%;
-    }
-
-    .field.actions .btn {
-        flex: 1;
-    }
-
-    .nav {
-        order: 3;
-        flex: 1 1 100%;
-    }
-
-    .toolbar .btn {
-        width: 100%;
-    }
-
-    .selbar-actions {
-        width: 100%;
-    }
-
-    .selbar-actions .btn {
-        flex: 1;
-    }
-
-    .edit-modal {
-        padding: 18px;
-    }
-
-    .edit-fields,
-    .bulk-edit-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .edit-modal-actions {
+    .delete-modal-actions {
         flex-direction: column-reverse;
     }
 
-    .edit-modal-actions .btn {
+    .delete-modal-actions button {
         width: 100%;
-        justify-content: center;
+    }
+}
+
+@media (max-width: 624px){
+    /* Menghilangkan scroll halaman absensi */
+    body.public:has(.attendance-card) {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
     }
 
-    .edit-modal-wide {
-        width: calc(100% - 20px);
-        padding: 16px;
+    body.public:has(.attendance-card) .shell {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+        padding: 12px 14px;
+        box-sizing: border-box;
     }
 
-    .bulk-edit-item {
-        padding: 12px;
+    body.public:has(.attendance-card) .attendance-card {
+        transform: translateY(-60px);
+    }
+}
+
+@media (max-width: 400px) {
+    body.public .attendance-card .tabs {
+        gap: 4px;
+        padding: 4px;
     }
 
-    .edit-fields,
-    .bulk-edit-grid {
-        grid-template-columns: minmax(0, 1fr);
+    body.public .attendance-card .tab {
+        min-height: 44px;
+        padding: 8px 2px;
+        font-size: .75rem;
     }
 
-     .hist {
-        grid-template-columns: 1fr;
-        gap: 8px;
+    body.public .attendance-card .tab .count {
+        min-width: 18px;
+        padding: 2px 4px;
+        font-size: .68rem;
     }
-
-    .hchip {
-        padding: 10px;
-        gap: 8px;
-    }
-
-    .hchip-actions {
-        gap: 5px;
-    }
-
-    .hchip-actions .btn {
-        width: 32px;
-        height: 32px;
-        min-height: 32px;
-    }
+    
 }
 
 /* Memusatkan card Login Admin */
@@ -835,16 +912,6 @@ section.card {
     }
 }
 
-@media (max-width: 480px) {
-    .delete-modal-actions {
-        flex-direction: column-reverse;
-    }
-
-    .delete-modal-actions button {
-        width: 100%;
-    }
-}
-
 /* ---------- Halaman publik ---------- */
 .shell {
     max-width: 520px;
@@ -886,11 +953,6 @@ section.card {
     font-weight: 600;
     color: var(--navy-2);
     font-variant-numeric: tabular-nums;
-}
-.clock span {
-    background: var(--blue-100);
-    border-radius: 10px;
-    padding: 3px 10px;
 }
 
 /* Tab */
@@ -981,27 +1043,6 @@ section.card {
 .tab.active .count {
     background: rgba(255, 255, 255, 0.18);
     color: #fff;
-}
-
-@media (max-width: 400px) {
-    .attendance-card .tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 4px;
-        padding: 4px;
-    }
-
-    .attendance-card .tab {
-        gap: 3px;
-        min-height: 44px;
-        padding: 8px 2px;
-        font-size: 0.75rem;
-    }
-
-    .attendance-card .tab .count {
-        min-width: 18px;
-        padding: 2px 4px;
-        font-size: 0.68rem;
-    }
 }
 
 /* Form */
